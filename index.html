@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModForge WoT — менеджер модов для World of Tanks</title>
+<meta name="description" content="Скачайте ModForge для Windows. Выбирайте моды из каталога wgmods.net, сохраняйте сборки и запускайте World of Tanks.">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#0d1014">
+<style>
+@font-face{font-family:Forge;src:url(latin.woff2);font-display:swap}
+@font-face{font-family:Forge;src:url(ru.woff2);unicode-range:U+0400-052F;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;color:#f7f4ed;background:#0c0f13;font:16px/1.56 "Segoe UI",Arial,sans-serif;--accent:#ff913d}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}button,a{transition:.2s ease}a:hover,button:hover{color:var(--accent)}:focus-visible{outline:3px solid #ffae71;outline-offset:5px}
+.wrap{width:min(1180px,89%);margin:auto}header,footer,.line,.logo,nav,.actions,.download,.play{display:flex;align-items:center}header,footer,.line{justify-content:space-between}header{height:84px;position:relative;z-index:2;border-bottom:1px solid #ffffff21}nav{gap:34px;font-size:15px;font-weight:600}nav a:last-child{border:1px solid #ffffff42;padding:9px 18px;border-radius:9px}
+.logo{font:23px Forge;letter-spacing:.02em}.logo img{width:40px;height:40px;margin-right:11px}.logo span,em{color:var(--accent);font-style:normal}
+.hero{position:relative;isolation:isolate;margin-top:-84px;padding:clamp(170px,15vw,250px) 0 clamp(105px,10vw,180px);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}.hero:before{background:url(dusk.webp) 62% 45%/cover;animation:breathe 24s ease-in-out infinite alternate}.hero:after{background:linear-gradient(0deg,#0c0f13,transparent 27%,transparent 82%,#090b10da),linear-gradient(90deg,#090b10fa,#090b10cb 32%,#0a0c1050 58%,transparent 85%)}
+@keyframes breathe{to{transform:scale(1.045)}}
+.kicker{font-weight:700;text-transform:uppercase;color:var(--accent);font-size:13px;letter-spacing:.14em;display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:32px;height:3px;background:currentColor}
+h1,h2,h3{font-family:Forge,sans-serif;font-weight:400;margin:0;line-height:1.08}h1{font-size:clamp(55px,6.2vw,98px);letter-spacing:-.035em;margin:24px 0}h2{font-size:clamp(36px,4.4vw,66px);margin:18px 0 26px;letter-spacing:-.025em}h3{font-size:21px}p{color:#b4beca;margin:12px 0}.hero p{font-size:clamp(17px,1.4vw,21px);max-width:490px;color:#d4dae2}.actions{gap:16px;flex-wrap:wrap;margin:34px 0 12px}.download,.play{justify-content:center;gap:12px;padding:0 24px;height:60px;font-weight:750;border-radius:11px}.download{background:linear-gradient(#ffa65b,#ff802c);color:#201006;box-shadow:0 9px 30px #ef65122e}.download:hover{transform:translateY(-3px);color:#17100a;filter:brightness(1.1)}.play{border:1px solid #ffffff4a;background:#0b1019ac}.meta,small{font-size:14px;color:#abb4bf}.play svg,.download svg{width:21px;height:21px}.preview{display:grid;grid-template-columns:1fr 1.55fr;gap:6%;align-items:center;padding:54px 0 90px}.preview img{width:100%;display:block;border-radius:14px;border:1px solid #ffffff24;box-shadow:0 24px 60px #0008}.preview button{padding:0;border:none;background:none;cursor:zoom-in}.preview button:hover{transform:translateY(-4px)}.features{display:grid;gap:26px}.features article{border-left:3px solid #ff8a3d;padding-left:20px}.features p{margin:6px 0 0}.bottom{background:linear-gradient(105deg,#2d211d,#161b22 70%);border:1px solid #ffffff1c;border-radius:20px;padding:clamp(24px,4vw,55px)}.bottom h2{margin:0 0 12px;font-size:clamp(28px,3vw,42px)}.bottom .line{gap:25px;flex-wrap:wrap}.bottom p{margin:5px 0}.bottom a:not(.download){text-decoration:underline}summary{cursor:pointer;color:#ffc296}details{margin-top:20px}code{overflow-wrap:anywhere;user-select:all}footer{gap:24px;flex-wrap:wrap;padding:52px 0}footer div{display:flex;gap:22px;flex-wrap:wrap}dialog{padding:0;border:0;background:transparent;max-width:96vw;overflow:visible}dialog::backdrop{background:#05070bee}dialog video,dialog img{max-width:94vw;max-height:85vh;border-radius:12px;display:block}dialog [hidden]{display:none}dialog button{position:absolute;top:-42px;right:0;background:#262c32;border-radius:50%;border:0;width:36px;height:36px;color:#fff;font-size:23px}
+@media(max-width:900px){.preview{grid-template-columns:1fr;gap:36px}.hero:before{background-position:65% center}.hero:after{background:linear-gradient(90deg,#080a10ed,transparent),linear-gradient(0deg,#0c0f13,transparent)}nav{gap:16px}nav a:first-child{display:none}}
+@media(max-width:620px){header{height:68px}.logo{font-size:19px}.logo img{width:32px;height:32px;margin-right:7px}nav a:not(:last-child){display:none}nav a:last-child{font-size:13px;padding:7px 12px}.hero{margin-top:-68px;padding:282px 0 42px}.hero:before{background: url(dusk.webp) 83% 12%/auto 394px no-repeat}.hero:after{background:linear-gradient(#080b10aa,transparent 17%,#0c0f13 393px)}h1{font-size:clamp(39px,11vw,59px);margin:18px 0}.kicker{font-size:11px}.actions{margin-top:24px;gap:10px}.download,.play{height:53px;width:100%}.meta{font-size:12px}.preview{padding:28px 0 45px}footer{padding:34px 0}.bottom .line{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hero:before{animation:none}}
+</style></head>
+<body>
+<header class="wrap"><a class="logo" href="#top"><img src="icon.png" alt="">MOD<span>FORGE</span></a><nav><a href="#features">Возможности</a><a href="#release">Скачать</a><a href="https://t.me/wotforge">Telegram ↗</a></nav></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="kicker">ModForge WoT</div>
+<h1>Твои моды для<br><em>World of Tanks</em></h1>
+<p>Выбирай моды из каталога wgmods.net, переключай сборки и запускай игру из одного окна.</p>
+<div class="actions"><a class="download" href="https://github.com/niga1337m-bit/wotforge/releases/download/v1.0.0/ModForge-WoT-Setup-1.0.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Скачать бесплатно</a>
+<button class="play" id="watch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2L22 12 5 22Z"/></svg>Обзор · 0:33</button></div>
+<div class="meta">Windows x64　·　<span class="ver">v1.0.0</span>　·　<span id="size">122,5 МБ</span><span id="stats"></span></div>
+</div></section>
+<section class="wrap preview" id="features"><div><div class="kicker">Возможности</div><h2>Собери свой<br>ангар</h2><div class="features">
+<article><h3>Каталог модов</h3><p>Подбери прицелы, карты и звуки под свою версию игры. Сохраняй находки в избранном.</p></article>
+<article><h3>Профили сборок</h3><p>Переключай наборы модов для разных режимов и делись списками с друзьями.</p></article>
+<article><h3>Резервные копии</h3><p>Проверь общие файлы и сохрани копию модов перед изменениями.</p></article>
+</div></div><button id="zoom" aria-label="Увеличить скриншот"><img src="launcher.png" alt="Главная страница лаунчера ModForge WoT"></button></section>
+<section class="wrap bottom" id="release"><div class="line"><div><h2>ModForge WoT <em class="ver">v1.0.0</em></h2><p>Для Windows x64　·　<a href="https://github.com/niga1337m-bit/wotforge/releases">История версий ↗</a></p></div>
+<a class="download" href="https://github.com/niga1337m-bit/wotforge/releases/download/v1.0.0/ModForge-WoT-Setup-1.0.0.exe">Скачать для Windows ↓</a></div>
+<details><summary>Как проверить установщик</summary><p>Установщик без цифровой подписи. Windows может показать предупреждение. Сверь SHA-256 файла с контрольной суммой этой версии.</p><code id="hash">CA806F508CC860686AAE5338E3ACBFCBC2FD8177443FFF59F09797694B33CAF7</code></details></section>
+</main>
+<footer class="wrap"><small>ModForge WoT · Независимый проект сообщества</small><div><a href="https://t.me/wotforge">Telegram ↗</a><a href="https://www.youtube.com/@wotforge">YouTube ↗</a><a href="https://www.tiktok.com/@wotforge">TikTok ↗</a></div></footer>
+<dialog aria-label="Обзор ModForge"><button aria-label="Закрыть">×</button><video hidden controls playsinline preload="none" src="demo.mp4"></video><img hidden src="launcher.png" alt="Интерфейс ModForge"></dialog>
+<script>
+const dialog=document.querySelector('dialog'), video=dialog.querySelector('video'), image=dialog.querySelector('img');
+function show(movie){video.hidden=!movie;image.hidden=movie;dialog.showModal();if(movie)video.play().catch(()=>{});}
+document.querySelector('#watch').onclick=()=>show(true);
+document.querySelector('#zoom').onclick=()=>show(false);
+dialog.onclick=e=>{if(e.target===dialog||e.target.closest('button'))dialog.close()};
+dialog.onclose=()=>video.pause();
+fetch('https://api.github.com/repos/niga1337m-bit/wotforge/releases/latest').then(r=>r.json()).then(r=>{
+ const a=r.assets?.find(a=>/^ModForge-WoT-Setup-[\d.]+\.exe$/i.test(a.name));
+ if(!a||!a.browser_download_url.startsWith('https://github.com/niga1337m-bit/wotforge/releases/download/'))return;
+ document.querySelectorAll('.download').forEach(el=>el.href=a.browser_download_url);
+ document.querySelectorAll('.ver').forEach(el=>el.textContent=r.tag_name);
+ document.querySelector('#size').textContent=(a.size/1048576).toFixed(1).replace('.',',')+' МБ';
+ document.querySelector('#stats').textContent='　·　Скачиваний версии: '+a.download_count;
+ if(a.digest?.startsWith('sha256:'))document.querySelector('#hash').textContent=a.digest.slice(7).toUpperCase();
+ else if(r.tag_name!=='v1.0.0')document.querySelector('#hash').textContent='Проверь сумму в описании релиза.';
+}).catch(()=>{});
+</script></body></html>
